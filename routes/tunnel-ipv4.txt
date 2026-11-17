@@ -104,7 +104,7 @@
 100.56.176.0/24 cursor_api2_auth
 100.57.185.0/24 cursor_api2_auth
 100.57.189.0/24 cursor_metrics
-100.59.90.0/24 cursor_api2_auth212.
+100.59.90.0/24 cursor_api2_auth
 104.18.16.0/24 cursor_cdn
 104.18.17.0/24 cursor_cdn
 104.18.18.0/24 cursor_api3_xai_auth
@@ -116,6 +116,8 @@
 104.18.35.0/24 cursor_auth
 104.18.38.0/24 cursor_auth
 104.18.41.0/24 cursor_auth
+104.18.94.0/24 cursor_auth_challenge
+104.18.95.0/24 cursor_auth_challenge
 104.19.229.0/24 stripe_hcaptcha
 104.19.230.0/24 stripe_hcaptcha
 104.20.38.0/24 cursor_cdn
@@ -139,6 +141,45 @@
 184.192.132.0/24 cursor_api2_auth
 198.137.150.0/24 stripe_billing_api
 198.202.176.0/24 stripe_billing_api
+
+# Сети из рабочего списка, которые выпали при замене на широкие префиксы S3.
+# Широкие 52.216.0.0/15, 54.231.0.0/16 и 16.182.0.0/16 сюда не входят: через них перестаёт открываться Cursor.
+3.92.241.0/24 cursor
+3.211.231.0/24 cursor
+3.219.119.0/24 cursor
+3.221.138.0/24 cursor
+16.15.162.0/24 cursor
+16.15.164.0/24 cursor
+16.15.253.0/24 cursor
+16.15.254.0/24 cursor
+16.182.36.0/24 cursor
+16.182.37.0/24 cursor
+18.207.53.0/24 cursor
+18.213.159.0/24 cursor
+34.192.45.0/24 cursor
+34.206.216.0/24 cursor
+44.193.240.0/24 cursor
+44.206.29.0/24 cursor
+44.218.187.0/24 cursor
+52.217.204.0/24 cursor
+54.87.150.0/24 cursor
+54.89.115.0/24 cursor
+54.144.3.0/24 cursor
+54.175.51.0/24 cursor
+54.231.132.0/24 cursor
+64.239.109.0/24 cursor_docs
+64.239.123.0/24 cursor_docs
+100.61.107.0/24 cursor
+100.62.247.0/24 cursor
+104.18.2.0/24 cursor_cdn
+104.18.3.0/24 cursor_cdn
+104.18.43.0/24 cursor_auth
+104.21.77.0/24 cursor_marketplace
+172.64.144.0/24 cursor_auth
+172.67.204.0/24 cursor_marketplace
+23.23.204.0/24 cursor_metrics
+34.224.190.0/24 cursor_metrics
+100.48.146.0/24 cursor_metrics
 
 # claude
 160.79.104.0/21 claude

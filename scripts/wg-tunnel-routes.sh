@@ -57,3 +57,8 @@ while read -r cidr; do
   count=$((count + 1))
 done < "${tmpdir}/routes.txt"
 log "В туннель направлено сетей: ${count}"
+
+# У туннеля нет IPv6. Иначе Cursor выбирает AAAA Cloudflare и выходит
+# в российский адрес Timeweb, откуда API отвечает отказом по региону.
+ip -6 route replace unreachable 2606:4700::/32
+log "IPv6 Cloudflare закрыт, Cursor уйдёт по IPv4"
