@@ -60,5 +60,18 @@ log "В туннель направлено сетей: ${count}"
 
 # У туннеля нет IPv6. Иначе Cursor выбирает AAAA Cloudflare и выходит
 # в российский адрес Timeweb, откуда API отвечает отказом по региону.
-ip -6 route replace unreachable 2606:4700::/32
+# Префиксы: https://www.cloudflare.com/ips-v6
+# 2a06:98c0::/29 нужен отдельно: на него сейчас отвечают accounts.spacexsi.com,
+# accounts.x.ai, auth.grok.com и grok.com, а 2606:4700::/32 их не закрывает.
+for prefix in \
+  2400:cb00::/32 \
+  2405:8100::/32 \
+  2405:b500::/32 \
+  2606:4700::/32 \
+  2803:f800::/32 \
+  2a06:98c0::/29 \
+  2c0f:f248::/32
+do
+  ip -6 route replace unreachable "${prefix}"
+done
 log "IPv6 Cloudflare закрыт, Cursor уйдёт по IPv4"

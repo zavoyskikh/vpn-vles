@@ -1,0 +1,11 @@
+MISSING
+The string is missing the terminator: ".
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : TerminatorExpectedAtEndOfString
+ 
+ Volume in drive C is OSDisk
+ Volume Serial Number is D0D2-7CDD
+
+ Directory of c:\projects\vpn-vles
+
+File Not Found

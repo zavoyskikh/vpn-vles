@@ -1,0 +1,13 @@
+78fba8e 	modified:   .gitignore 	modified:   docker-compose.yml
+f7d8322 	modified:   routes/tunnel-ipv4.txt 	modified:   scripts/wg-exit-on-remote.sh
+d9b7f8f 	new file:   routes/tunnel-ipv4.txt 	modified:   scripts/wg-exit-on-remote.sh 	modified:   scripts/wg-tunnel-routes.sh
+27b3c43 	modified:   scripts/wg-exit-on-remote.sh
+6d7402f 	modified:   .gitignore 	new file:   scripts/wg-exit-on-remote.sh 	new file:   scripts/wg-tunnel-local.sh 	new file:   scripts/wg-tunnel-routes.sh
+2acd38a 	modified:   docker-compose.yml
+df27b29 	modified:   scripts/restore.sh
+741f7f7 	modified:   README.md 	modified:   docker-compose.yml 	new file:   get-docker.sh 	new file:   scripts/__pycache__/migrate_host.cpython-312.pyc 	modified:   scripts/backup.sh 	new file:   scripts/migrate_host.py 	modified:   scripts/restore.sh
+c30d970 	modified:   .gitignore 	modified:   README.md 	modified:   docker-compose.yml
+06ef334 Initial commit: vpn-vles docker deployment
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main

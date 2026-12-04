@@ -1,0 +1,10 @@
+commit f7d83227d81a5a134bb1dd7000e01b87a0f86688
+Author: zvv <zavoyskikh@gmail.com>
+Date:   Sun Sep 27 21:12:07 2026 +0000
+
+            modified:   routes/tunnel-ipv4.txt
+            modified:   scripts/wg-exit-on-remote.sh
+
+ routes/tunnel-ipv4.txt       | 106 +++++++++++++++++++++++++++++++++++++++++++
+ scripts/wg-exit-on-remote.sh |  16 ++++++-
+ 2 files changed, 120 insertions(+), 2 deletions(-)

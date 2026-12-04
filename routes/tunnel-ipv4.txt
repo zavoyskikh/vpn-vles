@@ -178,7 +178,9 @@
 172.64.144.0/24 cursor_auth
 172.67.204.0/24 cursor_marketplace
 23.23.204.0/24 cursor_metrics
+34.207.63.0/24 cursor_metrics
 34.224.190.0/24 cursor_metrics
+98.80.50.0/24 cursor_metrics
 100.48.146.0/24 cursor_metrics
 
 # claude

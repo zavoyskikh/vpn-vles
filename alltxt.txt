@@ -1,0 +1,7 @@
+c:\projects\vpn-vles\alltxt.txt
+c:\projects\vpn-vles\diff-stat.txt
+c:\projects\vpn-vles\git-log.txt
+c:\projects\vpn-vles\git-status.txt
+c:\projects\vpn-vles\linecount.txt
+c:\projects\vpn-vles\routes\tunnel-ipv4.txt
+c:\projects\vpn-vles\windows_files\readme.txt
