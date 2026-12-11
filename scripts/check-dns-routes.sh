@@ -56,25 +56,51 @@ for lineno, raw in enumerate(open(names_path), 1):
 for name in extra:
     watch.append((name, "manual"))
 
-def resolve(name, rr):
+resolvers = []
+for item in (dns, "1.1.1.1", "8.8.8.8", "9.9.9.9"):
+    if item not in resolvers:
+        resolvers.append(item)
+
+def dig_once(name, rr, server, tcp):
+    cmd = ["dig", "+time=4", "+tries=2", "+short", rr, name, "@" + server]
+    if tcp:
+        cmd = ["dig", "+tcp", "+time=5", "+tries=1", "+short", rr, name, "@" + server]
     try:
         out = subprocess.run(
-            ["dig", "+time=3", "+tries=1", "+short", rr, name, "@" + dns],
-            check=False, capture_output=True, text=True, timeout=8,
+            cmd, check=False, capture_output=True, text=True, timeout=12,
         )
     except subprocess.TimeoutExpired:
         return None, "таймаут"
-    if out.returncode != 0:
-        err = (out.stderr or out.stdout or "dig завершился с ошибкой").strip()
-        return None, err
+    text = (out.stdout or "") + (out.stderr or "")
     addrs = []
     for line in out.stdout.splitlines():
         token = line.strip().rstrip(".")
+        if not token or token.startswith(";"):
+            continue
         try:
             addrs.append(ipaddress.ip_address(token))
         except ValueError:
             continue
-    return addrs, None
+    if addrs:
+        return addrs, None
+    if out.returncode != 0 or "timed out" in text or "no servers could be reached" in text:
+        err = " ".join(text.split())
+        return None, err or "dig завершился с ошибкой"
+    return [], None
+
+def resolve(name, rr):
+    last = "нет ответа"
+    for server in resolvers:
+        for tcp in (False, True):
+            addrs, err = dig_once(name, rr, server, tcp)
+            if err is None:
+                if server != resolvers[0] or tcp:
+                    fallback.append(f"{name} {rr}: {server}" + (" tcp" if tcp else ""))
+                return addrs, None
+            last = err
+            if "timed out" not in last and "no servers could be reached" not in last and last != "таймаут":
+                return None, last
+    return None, last
 
 def covered(addr):
     return any(addr in net for net in nets)
@@ -82,6 +108,7 @@ def covered(addr):
 missing = {}
 missing_v6 = []
 failed = []
+fallback = []
 seen_a = 0
 
 for name, label in watch:
@@ -110,6 +137,10 @@ for name, label in watch:
         missing_v6.append(f"{name} {addr}")
 
 print(f"DNS {dns}. Имён: {len(watch)}. Ответов A: {seen_a}.")
+if fallback:
+    print("Повтор через другой сервер или TCP:")
+    for rec in fallback:
+        print(f"  {rec}")
 if not missing and not missing_v6 and not failed:
     print("Новых адресов нет: всё, что ответил DNS, уже закрыто списком туннеля.")
     raise SystemExit(0)

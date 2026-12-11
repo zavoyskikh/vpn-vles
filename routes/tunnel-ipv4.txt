@@ -908,3 +908,25 @@
 52.7.98.0/24 cursor_origin
 54.156.214.0/24 cursor_origin
 54.159.59.0/24 cursor_origin
+
+# api.origin.cursor.com, DNS 2026-12-11, второй снимок
+3.230.134.0/24 cursor_origin
+3.233.22.0/24 cursor_origin
+34.232.236.0/24 cursor_origin
+44.210.195.0/24 cursor_origin
+44.223.221.0/24 cursor_origin
+52.6.62.0/24 cursor_origin
+52.45.104.0/24 cursor_origin
+52.205.167.0/24 cursor_origin
+54.196.115.0/24 cursor_origin
+54.197.246.0/24 cursor_origin
+54.208.84.0/24 cursor_origin
+54.209.118.0/24 cursor_origin
+54.235.175.0/24 cursor_origin
+98.90.40.0/24 cursor_origin
+100.58.83.0/24 cursor_origin
+100.59.171.0/24 cursor_origin
+100.60.118.0/24 cursor_origin
+100.63.34.0/24 cursor_origin
+184.195.74.0/24 cursor_origin
+184.195.108.0/24 cursor_origin
