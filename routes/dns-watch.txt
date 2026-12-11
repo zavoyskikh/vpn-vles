@@ -1,0 +1,23 @@
+# Имена, которые сверяет scripts/check-dns-routes.sh со списком туннеля.
+# Формат: имя и метка для новой строки списка. Пустые строки и строки с # не читаются.
+# Метка попадает в предложенную строку CIDR, если адреса ещё нет в tunnel-ipv4.txt.
+
+api.origin.cursor.com cursor_origin
+api2.cursor.sh cursor_api2_auth
+api2direct.cursor.sh cursor_api2_auth
+api3.cursor.sh cursor_api3_xai_auth
+api4.cursor.sh cursor_api4_gcpp
+api5.cursor.sh cursor_agent_api5
+agentn.global.api5.cursor.sh cursor_agent_api5
+agentn.global.api5lat.cursor.sh cursor_agent_api5
+repo42.cursor.sh cursor_repo42
+metrics.cursor.sh cursor_metrics
+cursor.com cursor_web_vercel
+downloads.cursor.com cursor_cdn
+authenticator.cursor.sh cursor_auth
+marketplace.cursorapi.com cursor_cdn
+grok.com cursor_auth_grok
+auth.grok.com cursor_auth_grok
+accounts.x.ai cursor_api3_xai_auth
+api.x.ai cursor_api3_xai_auth
+accounts.spacexsi.com cursor_auth_spacex

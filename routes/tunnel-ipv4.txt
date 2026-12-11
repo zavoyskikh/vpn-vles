@@ -895,3 +895,16 @@
 198.137.150.0/24 stripe
 198.202.176.0/24 stripe
 
+
+# cursor origin and metrics, DNS 2026-12-11
+# api.origin.cursor.com отвечал отказом по региону: этих сетей в туннеле не было.
+3.209.36.0/24 cursor_metrics
+34.195.132.0/24 cursor_origin
+34.199.137.0/24 cursor_origin
+44.213.140.0/24 cursor_origin
+44.213.143.0/24 cursor_origin
+44.221.180.0/24 cursor_origin
+50.16.98.0/24 cursor_metrics
+52.7.98.0/24 cursor_origin
+54.156.214.0/24 cursor_origin
+54.159.59.0/24 cursor_origin
